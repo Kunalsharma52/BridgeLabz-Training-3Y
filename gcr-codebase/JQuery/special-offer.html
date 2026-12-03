@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Offer Banner</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        .banner {
+            display: none;
+            padding: 30px;
+            margin: 15px auto;
+            max-width: 600px;
+            color: white;
+            border-radius: 10px;
+            font-size: 22px;
+        }
+
+        #banner1 { background: #e74c3c; }
+        #banner2 { background: #3498db; }
+        #banner3 { background: #27ae60; }
+        #banner4 { background: #8e44ad; }
+        #banner5 { background: #e67e22; }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            background: #333;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Special Offers</h1>
+
+    <div id="banner1" class="banner">50% OFF on All Products!</div>
+    <div id="banner2" class="banner">Buy 1 Get 1 Free!</div>
+    <div id="banner3" class="banner">Free Delivery on Orders Above ₹999!</div>
+    <div id="banner4" class="banner">Special Weekend Discount!</div>
+    <div id="banner5" class="banner">Limited Time Offer – Shop Now!</div>
+
+    <h2>Banner Controls</h2>
+
+    <button id="hideBtn">Hide Banner 1</button>
+    <button id="showBtn">Show Hidden Banners</button>
+    <button id="slideUpBtn">Slide Up</button>
+    <button id="slideDownBtn">Slide Down</button>
+    <button id="fadeInBtn">Fade In</button>
+    <button id="fadeOutBtn">Fade Out</button>
+
+    <script>
+        $(document).ready(function () {
+
+            let banners = $(".banner");
+            let currentBanner = 0;
+
+            banners.hide();
+            banners.eq(0).show();
+
+            $("#hideBtn").click(function () {
+                $("#banner1").hide();
+            });
+
+            $("#showBtn").click(function () {
+                banners.show();
+            });
+
+            $("#slideUpBtn").click(function () {
+                banners.slideUp(800);
+            });
+
+            $("#slideDownBtn").click(function () {
+                banners.slideDown(800);
+            });
+
+            $("#fadeInBtn").click(function () {
+                banners.fadeIn(1000);
+            });
+
+            $("#fadeOutBtn").click(function () {
+                banners.fadeOut(1000);
+            });
+
+            setInterval(function () {
+                banners.eq(currentBanner).fadeOut(500, function () {
+                    currentBanner = (currentBanner + 1) % banners.length;
+                    banners.eq(currentBanner).fadeIn(500);
+                });
+            }, 5000);
+
+        });
+    </script>
+
+</body>
+</html>
