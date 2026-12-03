@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Members Directory</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .department {
+            background: white;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 650px;
+            border-radius: 10px;
+        }
+
+        .department h2 {
+            background: #333;
+            color: white;
+            padding: 12px;
+            cursor: pointer;
+        }
+
+        .members {
+            padding: 10px;
+        }
+
+        .employee {
+            background: #e8e8e8;
+            padding: 12px;
+            margin: 8px 0;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .manager {
+            background: #cce5ff;
+            font-weight: bold;
+        }
+
+        .contact {
+            display: none;
+            background: #fff3cd;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            background: #90ee90 !important;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            background: #333;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Team Members Directory</h1>
+
+    <div class="department">
+        <h2>Development Department</h2>
+
+        <div class="members">
+            <div class="employee manager">Rahul - Development Manager</div>
+            <div class="contact">Email: rahul@example.com | Phone: 9876543210</div>
+
+            <div class="employee">Amit - Frontend Developer</div>
+            <div class="contact">Email: amit@example.com | Phone: 9876543211</div>
+
+            <div class="employee">Priya - Backend Developer</div>
+            <div class="contact">Email: priya@example.com | Phone: 9876543212</div>
+
+            <div class="employee">Karan - UI Developer</div>
+            <div class="contact">Email: karan@example.com | Phone: 9876543213</div>
+        </div>
+
+        <button class="toggleTeam">Collapse / Expand Team</button>
+    </div>
+
+    <div class="department">
+        <h2>Marketing Department</h2>
+
+        <div class="members">
+            <div class="employee manager">Sneha - Marketing Manager</div>
+            <div class="contact">Email: sneha@example.com | Phone: 9876543214</div>
+
+            <div class="employee">Rohit - SEO Specialist</div>
+            <div class="contact">Email: rohit@example.com | Phone: 9876543215</div>
+
+            <div class="employee">Neha - Content Writer</div>
+            <div class="contact">Email: neha@example.com | Phone: 9876543216</div>
+
+            <div class="employee">Arjun - Social Media Manager</div>
+            <div class="contact">Email: arjun@example.com | Phone: 9876543217</div>
+        </div>
+
+        <button class="toggleTeam">Collapse / Expand Team</button>
+    </div>
+
+    <button id="randomEmployee">Select Random Employee</button>
+
+    <script>
+        $(document).ready(function () {
+
+            $(".manager").click(function () {
+                $(this).siblings(".employee").addClass("highlight");
+            });
+
+            $(".employee").hover(
+                function () {
+                    $(this).next(".contact").slideDown(200);
+                },
+                function () {
+                    $(this).next(".contact").slideUp(200);
+                }
+            );
+
+            $(".department h2").click(function () {
+                $(this).siblings(".members").children(".employee").css(
+                    "background-color", "#ffe4b5"
+                );
+            });
+
+            $("#randomEmployee").click(function () {
+                $(".employee").removeClass("highlight");
+
+                let employees = $(".employee");
+                let randomIndex = Math.floor(Math.random() * employees.length);
+
+                let selectedEmployee = employees.eq(randomIndex);
+
+                selectedEmployee.siblings(".employee").addClass("highlight");
+                selectedEmployee.addClass("highlight");
+            });
+
+            $(".toggleTeam").click(function () {
+                $(this).parent().find(".members").slideToggle();
+            });
+
+        });
+    </script>
+
+</body>
+</html>

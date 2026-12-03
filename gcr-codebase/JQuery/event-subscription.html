@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Subscription Panel</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .topic {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            background: #e0e0e0;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .topic.selected {
+            background: #90ee90;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            background: #333;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #status {
+            font-weight: bold;
+            margin: 15px;
+        }
+
+        #message {
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Event Subscription Panel</h1>
+
+        <p id="status">Notifications are disabled</p>
+
+        <button id="subscribe">Subscribe</button>
+        <button id="unsubscribe">Unsubscribe</button>
+
+        <h2>Subscription Topics</h2>
+
+        <div id="topics">
+            <button class="topic">Technology</button>
+            <button class="topic">Sports</button>
+            <button class="topic">Education</button>
+            <button class="topic">Entertainment</button>
+            <button class="topic">Business</button>
+        </div>
+
+        <h2>Add New Topic</h2>
+
+        <input type="text" id="newTopic" placeholder="Enter topic name">
+        <button id="addTopic">Add Topic</button>
+
+        <h2>Remove Topic</h2>
+
+        <input type="text" id="removeTopic" placeholder="Enter topic name">
+        <button id="deleteTopic">Remove Topic</button>
+
+        <div id="message"></div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+
+            let notificationsEnabled = false;
+
+            $("#subscribe").click(function () {
+                notificationsEnabled = true;
+                $("#status").text("Notifications are enabled");
+                $("#message").text("Successfully subscribed!");
+            });
+
+            $("#unsubscribe").click(function () {
+                notificationsEnabled = false;
+                $("#status").text("Notifications are disabled");
+                $("#message").text("Successfully unsubscribed!");
+            });
+
+            $(".topic").on("click", function () {
+                if (notificationsEnabled) {
+                    $(this).toggleClass("selected");
+
+                    let topicName = $(this).text();
+                    $("#message").text(topicName + " subscription updated!");
+                } else {
+                    $("#message").text("Please subscribe first!");
+                }
+            });
+
+            $("#addTopic").click(function () {
+                let topicName = $("#newTopic").val().trim();
+
+                if (topicName !== "") {
+                    let newButton = $("<button></button>")
+                        .addClass("topic")
+                        .text(topicName);
+
+                    $("#topics").append(newButton);
+
+                    newButton.on("click", function () {
+                        if (notificationsEnabled) {
+                            $(this).toggleClass("selected");
+                            $("#message").text(
+                                $(this).text() + " subscription updated!"
+                            );
+                        } else {
+                            $("#message").text("Please subscribe first!");
+                        }
+                    });
+
+                    $("#message").text(topicName + " topic added successfully!");
+                    $("#newTopic").val("");
+                } else {
+                    $("#message").text("Please enter a topic name!");
+                }
+            });
+
+            $("#deleteTopic").click(function () {
+                let topicName = $("#removeTopic").val().trim().toLowerCase();
+
+                let topic = $("#topics .topic").filter(function () {
+                    return $(this).text().toLowerCase() === topicName;
+                });
+
+                if (topic.length > 0) {
+                    topic.off("click");
+                    topic.remove();
+
+                    $("#message").text("Topic removed successfully!");
+                    $("#removeTopic").val("");
+                } else {
+                    $("#message").text("Topic not found!");
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>
