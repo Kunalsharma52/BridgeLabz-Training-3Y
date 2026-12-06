@@ -1,0 +1,46 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Aarav Mehta",
+      "section": "A",
+      "marks": 92,
+      "grade": "A"
+    },
+    {
+      "id": 2,
+      "name": "Riya Sharma",
+      "section": "B",
+      "marks": 78,
+      "grade": "B"
+    },
+    {
+      "id": 3,
+      "name": "Kabir Singh",
+      "section": "A",
+      "marks": 64,
+      "grade": "C"
+    },
+    {
+      "id": 4,
+      "name": "Neha Verma",
+      "section": "C",
+      "marks": 47,
+      "grade": "D"
+    },
+    {
+      "id": 5,
+      "name": "Tanvi Gupta",
+      "section": "B",
+      "marks": 33,
+      "grade": "F"
+    },
+    {
+      "name": "KUNAL",
+      "section": "CB",
+      "marks": 99,
+      "grade": "A",
+      "id": 6
+    }
+  ]
+}
